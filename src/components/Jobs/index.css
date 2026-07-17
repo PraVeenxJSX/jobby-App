@@ -49,3 +49,15 @@
     width: 100%;
   }
 }
+
+.jobs-container {
+  display: flex;
+}
+
+.filters-section {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  max-height: 100vh;
+  overflow-y: auto;
+}

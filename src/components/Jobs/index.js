@@ -9,7 +9,11 @@ import FailureView from '../FailureView'
 import Profile from '../Profile'
 import JobCard from '../JobCard'
 
-import {employmentTypesList, salaryRangesList} from '../../constants'
+import {
+  employmentTypesList,
+  salaryRangesList,
+  locationsList,
+} from '../../constants'
 
 import './index.css'
 
@@ -34,6 +38,7 @@ class Jobs extends Component {
     activeSalaryRange: '',
 
     activeEmploymentTypes: [],
+    activeLocations: [],
   }
 
   componentDidMount() {
@@ -165,6 +170,22 @@ class Jobs extends Component {
     }
   }
 
+  onChangeLocation = event => {
+    const {activeLocations} = this.state
+
+    if (event.target.checked) {
+      this.setState({
+        activeLocations: [...activeLocations, event.target.value],
+      })
+    } else {
+      this.setState({
+        activeLocations: activeLocations.filter(
+          each => each !== event.target.value,
+        ),
+      })
+    }
+  }
+
   renderProfileSuccessView = () => {
     const {profileData} = this.state
 
@@ -196,9 +217,14 @@ class Jobs extends Component {
   }
 
   renderJobsSuccessView = () => {
-    const {jobsList} = this.state
+    const {jobsList, activeLocations} = this.state
 
-    if (jobsList.length === 0) {
+    const filteredJobsList =
+      activeLocations.length === 0
+        ? jobsList
+        : jobsList.filter(job => activeLocations.includes(job.location))
+
+    if (filteredJobsList.length === 0) {
       return (
         <div className="no-jobs-container">
           <img
@@ -215,7 +241,7 @@ class Jobs extends Component {
 
     return (
       <ul>
-        {jobsList.map(job => (
+        {filteredJobsList.map(job => (
           <JobCard key={job.id} jobDetails={job} />
         ))}
       </ul>
@@ -286,6 +312,25 @@ class Jobs extends Component {
                   />
 
                   <label htmlFor={each.salaryRangeId}>{each.label}</label>
+                </li>
+              ))}
+            </ul>
+
+            <hr />
+
+            <h1>Location</h1>
+
+            <ul>
+              {locationsList.map(each => (
+                <li key={each.locationId}>
+                  <input
+                    type="checkbox"
+                    id={each.locationId}
+                    value={each.locationId}
+                    onChange={this.onChangeLocation}
+                  />
+
+                  <label htmlFor={each.locationId}>{each.label}</label>
                 </li>
               ))}
             </ul>
