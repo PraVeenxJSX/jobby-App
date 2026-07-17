@@ -1,0 +1,36 @@
+.login-container {
+  min-height: 100vh;
+  background: #121212;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-form {
+  background: #272727;
+  padding: 40px;
+  border-radius: 10px;
+  width: 350px;
+}
+
+.login-logo {
+  width: 150px;
+  display: block;
+  margin: auto;
+}
+
+.login-input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.login-btn {
+  width: 100%;
+  background: #4f46e5;
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 5px;
+}

@@ -1,0 +1,58 @@
+.header-nav {
+  background: #272727;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+}
+
+.logo {
+  width: 120px;
+}
+
+.desktop-menu {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.desktop-menu a {
+  color: white;
+  text-decoration: none;
+}
+
+.logout-btn {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+}
+
+.mobile-menu {
+  display: none;
+}
+.mobile-menu {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .desktop-menu {
+    display: none;
+  }
+
+  .logout-btn {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+  }
+
+  .mobile-menu button {
+    background: transparent;
+    border: none;
+    color: white;
+  }
+}
